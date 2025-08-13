@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الداخلية - موقع تعليمي</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f8f8f8;
+        }
+        header {
+            background: #007BFF;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav {
+            background: #0056b3;
+            padding: 10px;
+            display: flex;
+            gap: 15px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            padding: 20px;
+            background: white;
+            margin: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: darkred;
+        }
+        img {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>موقع تعليمي</h1>
+    <button onclick="logout()">تسجيل الخروج</button>
+</header>
+
+<nav>
+    <a href="#" onclick="showPage('home')">الصفحة الرسمية</a>
+    <a href="#" onclick="showPage('services')">خدماتي</a>
+    <a href="#" onclick="showPage('contact')">اتصل بنا</a>
+</nav>
+
+<section id="content">
+    <!-- المحتوى يظهر هنا -->
+</section>
+
+<script>
+    function showPage(page) {
+        let content = document.getElementById('content');
+
+        // الصفحة الرسمية
+        if (page === 'home') {
+            content.innerHTML = `
+                <h2>الصفحة الرسمية</h2>
+
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Students_studying.jpg" alt="طلاب يدرسون" width="200" style="margin-left: 20px;">
+                    <p>التعلم الجماعي يساعد على تبادل الأفكار واكتساب مهارات جديدة من خلال النقاش والتعاون بين الطلاب.</p>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Open_book_nae_02.jpg" alt="كتاب مفتوح" width="200" style="margin-left: 20px;">
+                    <p>القراءة توسع آفاق المعرفة وتفتح أمامنا أبوابًا لفهم أعمق للعالم من حولنا.</p>
+                </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png" alt="صاحب الموقع" width="200" style="margin-left: 20px;">
+                    <p><strong>من أنا:</strong> أنا طالب أدرس في جامعة غرداية، شغوف بالعلم ومشاركة المعرفة مع الآخرين.</p>
+                </div>
+            `;
+        } 
+
+        // خدماتي
+        else if (page === 'services') {
+            content.innerHTML = `
+                <h2>خدماتي</h2>
+
+                <h3>📚 دروس عبر الإنترنت</h3>
+                <ul>
+                    <li><a href="https://www.youtube.com/watch?v=rfscVS0vtbw" target="_blank">تعلم البرمجة بلغة Python للمبتدئين</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=HcOc7P5BMi4" target="_blank">أساسيات HTML و CSS</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=8jLOx1hD3_o" target="_blank">مدخل إلى JavaScript</a></li>
+                </ul>
+
+                <h3>📝 مقالات تعليمية</h3>
+                <ul>
+                    <li><a href="https://ar.wikipedia.org/wiki/%D9%86%D8%AC%D8%A7%D8%AD" target="_blank">قصص نجاح ملهمة بدأت من الصفر</a></li>
+                    <li><a href="https://mostaql.com/blog/stories-of-success" target="_blank">مقالات عن رواد الأعمال الذين انطلقوا من لا شيء</a></li>
+                    <li><a href="https://academy.hsoub.com/entrepreneurship" target="_blank">دروس في ريادة الأعمال وتطوير الذات</a></li>
+                </ul>
+
+                <h3>💼 تدريب مهني</h3>
+                <p>نوفر فرص تدريب عملي لمساعدتك على دخول سوق العمل بثقة.</p>
+            `;
+        } 
+
+        // اتصل بنا
+        else if (page === 'contact') {
+            content.innerHTML = `
+                <h2>اتصل بنا</h2>
+                <form>
+                    <label>الاسم:</label><br>
+                    <input type="text" required><br><br>
+                    <label>البريد الإلكتروني:</label><br>
+                    <input type="email" required><br><br>
+                    <label>الرسالة:</label><br>
+                    <textarea required></textarea><br><br>
+                    <button type="submit">إرسال</button>
+                </form>
+            `;
+        }
+    }
+
+    function logout() {
+        alert("تم تسجيل الخروج بنجاح");
+        window.location.href = "index.html"; // العودة لصفحة الدخول
+    }
+
+    // عرض الصفحة الرسمية افتراضياً
+    showPage('home');
+</script>
+
+</body>
+</html>
